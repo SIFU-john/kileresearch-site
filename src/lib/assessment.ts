@@ -79,7 +79,6 @@ if (form && result) {
   const error = form.querySelector<HTMLElement>('[data-error]')!;
   const choices = [...form.querySelectorAll<HTMLInputElement>('input[name="goal"]')];
   const cards = result.querySelector<HTMLElement>('[data-recommendations]')!;
-  const booking = result.querySelector<HTMLElement>('[data-booking]')!;
   let route = ['start', 'contact'];
   let index = 0;
 
@@ -125,7 +124,7 @@ if (form && result) {
       return;
     }
 
-    // Only include fields on the current route. Draft data stays in the browser.
+    // Only include fields on the current route. Assessment data stays in the browser.
     for (const step of steps) {
       if (!route.includes(step.dataset['step'] ?? '')) continue;
       for (const field of step.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')) field.disabled = false;
@@ -146,7 +145,6 @@ if (form && result) {
     result.querySelector('[data-metric]')!.textContent = `Compare ${data.get('outcome')} with your current baseline.`;
     const requirements = data.getAll('requirement');
     result.querySelector('[data-requirements]')!.textContent = requirements.length ? `Plan for ${requirements.join(', ').toLowerCase()} before the pilot.` : '';
-    booking.hidden = !data.has('discovery');
     form.hidden = true;
     result.hidden = false;
     result.querySelector('h2')?.focus();
