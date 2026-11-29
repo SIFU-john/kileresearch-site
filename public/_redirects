@@ -6,5 +6,11 @@
 # Preserve the former article, tag and series URLs.
 /research/tags/* /tutorials/tags/:splat 301
 /research/series/* /tutorials/series/:splat 301
-/research/:slug /tutorials/:slug/ 301
-/research/:slug/ /tutorials/:slug/ 301
+/research/01-run-your-first-llm-locally /tutorials/01-run-your-first-llm-locally/ 301
+/research/01-run-your-first-llm-locally/ /tutorials/01-run-your-first-llm-locally/ 301
+/research/02-tokens-explained /tutorials/02-tokens-explained/ 301
+/research/02-tokens-explained/ /tutorials/02-tokens-explained/ 301
+/research/03-measure-inference-speed /tutorials/03-measure-inference-speed/ 301
+/research/03-measure-inference-speed/ /tutorials/03-measure-inference-speed/ 301
+/research/04-quantization-explained /tutorials/04-quantization-explained/ 301
+/research/04-quantization-explained/ /tutorials/04-quantization-explained/ 301
