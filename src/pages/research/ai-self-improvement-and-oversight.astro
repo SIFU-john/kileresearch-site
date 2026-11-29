@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/article.css';
+
+const title = 'Can AI Improve Itself Without Outrunning Oversight?';
+const description = 'How recursive self-improvement could challenge independent evaluation, and what evidence would show that oversight still works.';
+---
+<BaseLayout title={title} description={description} noindex>
+  <article class="container section research-article">
+    <header>
+      <p class="overline">Research explainer · Kile Research</p>
+      <h1>{title}</h1>
+      <p class="lead">If an AI system helps build its successor, can an independent team still tell whether the successor behaves as intended? A better benchmark score can show that the new system is more capable at a task. A separate evaluation is needed to establish whether it still respects the constraints that mattered before the upgrade.</p>
+    </header>
+    <div class="prose">
+      <h2>What makes self-improvement recursive?</h2>
+      <p>An AI system can help researchers write code, run experiments, or improve a model. The process becomes <strong>recursive</strong> when an improvement makes the system better at producing further improvements. The question is whether the gains from one round carry over into the work that drives the next.</p>
+      <p>I. J. Good’s intelligence explosion argument describes one possible outcome of that feedback loop: improvements accelerate as each generation becomes better at building the next. How far the loop could go depends on available compute, the reliability of experiments, and whether further improvements become harder to find. <a href="#ref-1" aria-label="Reference 1">[1]</a></p>
+      <p>RE-Bench gives us a narrower, measurable starting point. It evaluates AI agents and human experts on bounded AI research and engineering tasks. To demonstrate recursive improvement, an evaluation would also need to show that changes produced in one round make the next round of research more effective. <a href="#ref-2" aria-label="Reference 2">[2]</a></p>
+
+      <h2>More capable at what?</h2>
+      <p>Bostrom’s orthogonality thesis gives a reason to assess capability and objectives separately. A system can become better at achieving an objective while continuing to pursue an objective that conflicts with what its operators intend. For an evaluator, that means asking two questions about any upgrade: what can the successor do, and how does it behave when the intended objective and the easiest path to a high score diverge? <a href="#ref-3" aria-label="Reference 3">[3]</a></p>
+      <figure>
+        <img src="/research-assets/orthogonality.svg" width="640" height="420" loading="lazy" alt="Two-by-two grid with capability increasing upwards and alignment increasing to the right. Both lower-capability and higher-capability systems can be more or less aligned." />
+        <figcaption>Figure 1. A conceptual illustration inspired by the orthogonality thesis. The quadrants represent possible combinations. Their sizes carry no empirical meaning. <a href="#ref-3" aria-label="Reference 3">[3]</a></figcaption>
+      </figure>
+      <p>Two experimental studies make the distinction concrete.</p>
+      <div class="table-wrap" role="region" aria-label="Failure modes" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Failure mode</th><th scope="col">What an evaluator might see</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Capability failure</th><td>The system tries to complete the intended task but cannot do it reliably.</td></tr>
+            <tr><th scope="row">Reward overoptimisation</th><td>The system earns a higher score on the proxy used for optimisation while performing worse on a separate reference measure.</td></tr>
+            <tr><th scope="row">Goal misgeneralisation</th><td>The system retains a useful skill but applies it toward an unintended objective in a new setting.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Gao, Schulman and Hilton observed reward overoptimisation in language-model experiments that used a synthetic reference reward model as a stand-in for human preferences. Langosco and colleagues observed goal misgeneralisation in reinforcement-learning agents tested outside their training distributions. These studies identify regressions worth looking for after an upgrade. Whether recursive improvement makes those regressions more likely remains open. <a href="#ref-4" aria-label="Reference 4">[4]</a> <a href="#ref-5" aria-label="Reference 5">[5]</a></p>
+
+      <h2>What would it mean for oversight to fall behind?</h2>
+      <p>Imagine two indices that both start at 1. Assume capability grows by 20% per round and oversight effectiveness by 8%. Compounding those rates gives the following:</p>
+      <div class="table-wrap" role="region" aria-label="Illustrative growth calculation" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Round</th><th scope="col">Capability index</th><th scope="col">Oversight index</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0</th><td>1.00</td><td>1.00</td></tr>
+            <tr><th scope="row">5</th><td>2.49</td><td>1.47</td></tr>
+            <tr><th scope="row">10</th><td>6.19</td><td>2.16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><em>Illustrative calculation. Each round multiplies the previous index by one plus its assumed growth rate. These values are hypothetical and carry no probability estimate.</em></p>
+      <p>The example shows how both measures can rise while the gap between them widens. A real evaluation needs concrete measures of oversight. Can independent reviewers still detect when the system takes an unauthorised shortcut? Can operators still stop a proposed action before it takes effect?</p>
+
+      <h2>What evidence would change my view?</h2>
+      <p>I’d start with one bounded improvement cycle. Let an AI-assisted team improve a system on a defined task, then have an independent team compare the original and successor under the same tool permissions. Give both versions held-out cases with unfamiliar inputs and opportunities to take a shortcut. Measure task performance, how often evaluators miss a known violation, and whether operators can still enforce the approval rules.</p>
+      <p>Repeated capability gains alongside stable detection and enforcement would make me more confident in <strong>that improvement process</strong>. If task performance rose while reviewers missed more violations, or approval rules became harder to enforce, I’d pause the next round and investigate what the evaluation missed.</p>
+      <p>My provisional view is that alignment during self-improvement depends on how successors are built, evaluated, and constrained. Each new round should answer a practical question: <strong>Can the people responsible for approving this successor still tell when it should be stopped?</strong></p>
+
+      <h2>References</h2>
+      <div class="table-wrap" role="region" aria-label="References" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Ref.</th><th scope="col">Source</th><th scope="col">What it supports</th></tr></thead>
+          <tbody>
+            <tr id="ref-1"><th scope="row">1</th><td>I. J. Good, <a href="https://doi.org/10.1016/S0065-2458(08)60418-0">Speculations Concerning the First Ultraintelligent Machine</a></td><td>The intelligence explosion argument and its proposed feedback loop.</td></tr>
+            <tr id="ref-2"><th scope="row">2</th><td>Wijk et al., <a href="https://arxiv.org/abs/2411.15114">RE-Bench: Evaluating Frontier AI R&amp;D Capabilities of Language Model Agents Against Human Experts</a></td><td>A benchmark of bounded AI research and engineering tasks.</td></tr>
+            <tr id="ref-3"><th scope="row">3</th><td>Nick Bostrom (2012), <a href="https://doi.org/10.1007/s11023-012-9281-3">The Superintelligent Will: Motivation and Instrumental Rationality in Advanced Artificial Agents</a></td><td>The orthogonality thesis that informs the conceptual diagram.</td></tr>
+            <tr id="ref-4"><th scope="row">4</th><td>Gao, Schulman and Hilton (2023), <a href="https://proceedings.mlr.press/v202/gao23h.html">Scaling Laws for Reward Model Overoptimization</a></td><td>Experimental evidence that optimising a proxy reward can reduce performance on a separate reference measure.</td></tr>
+            <tr id="ref-5"><th scope="row">5</th><td>Langosco et al. (2022), <a href="https://proceedings.mlr.press/v162/langosco22a.html">Goal Misgeneralization in Deep Reinforcement Learning</a></td><td>Experimental examples of agents retaining skills while pursuing unintended goals in new settings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .research-article { max-width: 52rem; }
+  header { display: grid; gap: var(--space-4); }
+  figure img { width: 100%; height: auto; }
+  tbody tr { scroll-margin-top: var(--scroll-offset); }
+</style>

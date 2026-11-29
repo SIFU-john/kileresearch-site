@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <rect width="640" height="420" rx="20" fill="#f5f5f4"/>
+  <g font-family="system-ui, sans-serif" fill="#17202a">
+    <text x="40" y="43" font-size="22" font-weight="700">Capability and alignment</text>
+    <text x="133" y="94" font-size="16" font-weight="600">Higher capability</text>
+    <rect x="132" y="110" width="224" height="110" fill="#e0e7ff"/>
+    <rect x="356" y="110" width="224" height="110" fill="#d1fae5"/>
+    <rect x="132" y="220" width="224" height="110" fill="#ece8f3"/>
+    <rect x="356" y="220" width="224" height="110" fill="#e7efe9"/>
+    <path d="M132 110v220h448M356 110v220M132 220h448" fill="none" stroke="#536172" stroke-width="1"/>
+    <g text-anchor="middle" font-size="17">
+      <text x="244" y="155">Higher capability<tspan x="244" dy="24">Less aligned</tspan></text>
+      <text x="468" y="155">Higher capability<tspan x="468" dy="24">More aligned</tspan></text>
+      <text x="244" y="265">Lower capability<tspan x="244" dy="24">Less aligned</tspan></text>
+      <text x="468" y="265">Lower capability<tspan x="468" dy="24">More aligned</tspan></text>
+    </g>
+    <text x="132" y="355" font-size="16" font-weight="600">Lower capability</text>
+    <text x="580" y="383" text-anchor="end" font-size="16" font-weight="600">Alignment increases to the right →</text>
+  </g>
+</svg>
