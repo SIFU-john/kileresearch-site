@@ -18,7 +18,7 @@ const research = defineCollection({
             name: z.string(),
             week: z.number().int().positive().optional(),
             /** Part number within the series ("seriesPart" in the design spec). */
-            part: z.number().int().positive(),
+            part: z.number().int().nonnegative(),
           })
           .optional(),
         author: z.enum(Object.keys(authors) as [keyof typeof authors, ...(keyof typeof authors)[]]).default('kile-research'),

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleRow from '../../../components/ArticleRow.astro';
+import { getArticles } from '../../../lib/content';
+
+const articles = (await getArticles())
+  .filter(({ data }) => data.tags.includes('training'))
+  .sort((a, b) => (a.data.series?.part ?? 0) - (b.data.series?.part ?? 0));
+---
+<BaseLayout title="Training" description="Hands-on tutorials on building, pretraining and post-training language models.">
+  <div class="container section">
+    <nav aria-label="Breadcrumb"><a href="/tutorials/">Tutorials</a> / Training</nav>
+    <h1>Training</h1>
+    <section class="section-tight" aria-labelledby="training-series">
+      <h2 id="training-series">Build a Model: From Pretraining to RL</h2>
+      <p class="lead">Set up a GPU lab, build a small language model, and see how pretraining, fine-tuning and reinforcement learning change its behaviour.</p>
+      <ol class="list-reset training-list">
+        {articles.map((article) => <li><ArticleRow article={article} /></li>)}
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+<style>
+  .training-list { display: grid; gap: var(--space-6); margin-top: var(--space-6); }
+</style>

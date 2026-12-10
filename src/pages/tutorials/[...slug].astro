@@ -80,7 +80,7 @@ const jsonLd = {
           {hasToc && <a class="jump-toc" href="#contents">Jump to contents</a>}
         </nav>
         <div>
-          {d.series && <p class="overline">Series · Part {d.series.part} of {inSeries.length}</p>}
+          {d.series && <p class="overline">Series · Part {d.series.part}{!inSeries.some((entry) => entry.data.series?.part === 0) && ` of ${inSeries.length}`}</p>}
           <h1 id="article-title">{d.title}</h1>
           <p class="lede">{d.description}</p>
           <p class="meta">
